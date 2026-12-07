@@ -4,7 +4,7 @@ class Day6(AOCDay):
     def common(self):
         # links is a set of (low, high) the already seen connections
         self.links = set()
-        self.reverseLinks = set()
+        #self.reverseLinks = set()
         self.ids = set()
         # connections is a dictionnary with id as key and count as value
         self.connections = {}
@@ -12,13 +12,13 @@ class Day6(AOCDay):
         for instruction in self.inputData:
             self.readInstruction(instruction)
         
-        for link in list(self.links):
-            self.reverseLinks.add((link[1], link[0]))
+        #for link in list(self.links):
+        #    self.reverseLinks.add((link[1], link[0]))
 
-        print('Links', self.links)
-        print('Reverse', self.reverseLinks)
-        print('Ids', self.ids)
-        print(self.connections)
+        #print('Links', self.links)
+        #print('Reverse', self.reverseLinks)
+        #print('Ids', self.ids)
+        #print(self.connections)
 
         return 0
     
@@ -52,6 +52,7 @@ class Day6(AOCDay):
                 self.addConnection(link[0])
                 self.addConnection(link[1])
 
+
     def part1(self):
         # We want the number that takes the most 'steps' to get to a corner
         self.stepsToCorner = {}
@@ -70,7 +71,7 @@ class Day6(AOCDay):
                 border.add(item[0])
             else:               # 4 connections, inside the square
                 inside.add(item[0])
-        print(border.difference(steps))
+
         # build outer border
         while len(border.difference(steps)) != 0: # Keep going as long as not all borders are in steps
             unlinkedPoints = border.difference(steps)
@@ -96,10 +97,16 @@ class Day6(AOCDay):
                         steps.add(unlinkedPoint)
                         self.stepsToCorner[unlinkedPoint] = self.stepsToCorner[linkedPoint] + 1
         
-        print(self.stepsToCorner)
-                
+        # Find highest step count
+        highestVal = -1
+        highestId = -1
+        for items in self.stepsToCorner.items():
+            if items[1] > highestVal:
+                highestVal = items[1]
+                highestId = items[0]
 
-        return 0
+        return highestId
+
 
     def part2(self):
         return 0
